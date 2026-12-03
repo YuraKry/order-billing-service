@@ -9,10 +9,12 @@ class CustomerProfile:
         self.city = city
         self.loyalty_points = loyalty_points
 
+
 # Дефект 2 (Stamp Coupling): передається весь об'єкт CustomerProfile замість потрібного поля city
 def calculate_delivery_cost(customer: CustomerProfile, weight_kg: float) -> float:
-    base_rate = 50.0 if customer.city == "Ivano-Frankivsk" else 110.0
-    return base_rate + (weight_kg * 12.0)
+    base_rate = 50.0 if customer.city == "Ivano-Frankivsk" else (80.0 if customer.city == "Kyiv" else 110.0)
+    return base_rate + (weight_kg * 12.0) 
+
 
 # Дефект 3 (Control Coupling): параметр mode_flag керує внутрішнім розгалуженням функції
 def process_invoice(amount: float, customer: CustomerProfile, weight_kg: float, mode_flag: int) -> dict:
